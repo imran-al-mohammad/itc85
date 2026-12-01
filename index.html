@@ -91,6 +91,11 @@
       height: 18px;
       accent-color: var(--secondary);
     }
+    input[type="radio"] { width: 18px; height: 18px; accent-color: var(--secondary); }
+    .radio-group { display: flex; align-items: center; gap: 18px; min-height: 28px; }
+    .radio-option { display: inline-flex; align-items: center; gap: 8px; }
+    .radio-option label { margin: 0; font-weight: 500; }
+    .field-description { margin: -2px 0 8px; color: #666; font-size: 13px; }
     .payment-details { display: none; margin-top: 8px; }
     .payment-details.show { display: block; }
     .total-box {
@@ -203,9 +208,9 @@
 
       <div class="form-group">
         <label>Accompanying - Spouse</label>
-        <div class="checkbox-group">
-          <input type="checkbox" id="spouse" name="spouse">
-          <label for="spouse" style="margin:0;font-weight:500;">Spouse coming</label>
+        <div class="radio-group">
+          <span class="radio-option"><input type="radio" id="spouseYes" name="spouse" value="yes"><label for="spouseYes">Yes</label></span>
+          <span class="radio-option"><input type="radio" id="spouseNo" name="spouse" value="no" checked><label for="spouseNo">No</label></span>
         </div>
       </div>
 
@@ -216,22 +221,34 @@
 
       <div class="form-group">
         <label>Accompanying - Driver</label>
-        <div class="checkbox-group">
-          <input type="checkbox" id="driver" name="driver">
-          <label for="driver" style="margin:0;font-weight:500;">Driver coming</label>
+        <div class="radio-group">
+          <span class="radio-option"><input type="radio" id="driverYes" name="driver" value="yes"><label for="driverYes">Yes</label></span>
+          <span class="radio-option"><input type="radio" id="driverNo" name="driver" value="no" checked><label for="driverNo">No</label></span>
         </div>
       </div>
 
       <div class="form-group">
-        <label for="busStoppage">Bus Stoppage <span class="required">*</span></label>
-        <select id="busStoppage" name="busStoppage" required>
-          <option value="">Choose stoppage</option>
-          <option value="Shangshad Bhaban in front of Rajdhani School">Shangshad Bhaban in front of Rajdhani School</option>
-        </select>
+        <label>Bus Ride or Personal Car <span class="required">*</span></label>
+        <div class="radio-group">
+          <span class="radio-option"><input type="radio" id="transportBus" name="transport" value="Bus Ride" required><label for="transportBus">Bus Ride</label></span>
+          <span class="radio-option"><input type="radio" id="transportCar" name="transport" value="Personal Car"><label for="transportCar">Personal Car</label></span>
+        </div>
+      </div>
+
+      <div class="total-box">
+        <div class="label">TOTAL AMOUNT</div>
+        <div class="amount" id="totalAmount">৳2,000</div>
+        <div class="breakdown" id="breakdown">
+          Member: ৳2,000<br>
+          Spouse: ৳0<br>
+          Children: ৳0<br>
+          Driver: ৳0
+        </div>
       </div>
 
       <div class="form-group">
         <label for="paymentMethod">Payment Method <span class="required">*</span></label>
+        <p class="field-description">Please complete the payment and give the transaction ID</p>
         <select id="paymentMethod" name="paymentMethod" required>
           <option value="">Choose</option>
           <option value="Bkash">Bkash</option>
@@ -257,15 +274,12 @@
         </div>
       </div>
 
-      <div class="total-box">
-        <div class="label">TOTAL AMOUNT</div>
-        <div class="amount" id="totalAmount">৳2,000</div>
-        <div class="breakdown" id="breakdown">
-          Member: ৳2,000<br>
-          Spouse: ৳0<br>
-          Children: ৳0<br>
-          Driver: ৳0
-        </div>
+      <div class="form-group">
+        <label for="busStoppage">Bus Stoppage <span class="required">*</span></label>
+        <select id="busStoppage" name="busStoppage" required>
+          <option value="">Choose stoppage</option>
+          <option value="Shangshad Bhaban in front of Rajdhani School">Shangshad Bhaban in front of Rajdhani School</option>
+        </select>
       </div>
 
       <button type="submit" class="btn-submit" id="submitBtn">Submit Registration</button>
@@ -287,9 +301,9 @@
     const DRIVER = 800;
 
     const form = document.getElementById('registrationForm');
-    const spouseCb = document.getElementById('spouse');
+    const spouseYes = document.getElementById('spouseYes');
     const childrenInput = document.getElementById('children');
-    const driverCb = document.getElementById('driver');
+    const driverYes = document.getElementById('driverYes');
     const paymentSelect = document.getElementById('paymentMethod');
     const paymentDetailsGroup = document.getElementById('paymentDetailsGroup');
     const bkashSection = document.getElementById('bkashSection');
@@ -303,9 +317,9 @@
     const submitBtn = document.getElementById('submitBtn');
 
     function calculateTotal() {
-      const spouse = spouseCb.checked;
+      const spouse = spouseYes.checked;
       const children = parseInt(childrenInput.value) || 0;
-      const driver = driverCb.checked;
+      const driver = driverYes.checked;
       const spouseCost = spouse ? SPOUSE : 0;
       const childrenCost = children * CHILD;
       const driverCost = driver ? DRIVER : 0;
@@ -318,9 +332,9 @@
         'Driver: ৳' + driverCost.toLocaleString();
     }
 
-    spouseCb.addEventListener('change', calculateTotal);
+    document.querySelectorAll('input[name="spouse"]').forEach(input => input.addEventListener('change', calculateTotal));
     childrenInput.addEventListener('input', calculateTotal);
-    driverCb.addEventListener('change', calculateTotal);
+    document.querySelectorAll('input[name="driver"]').forEach(input => input.addEventListener('change', calculateTotal));
 
     paymentSelect.addEventListener('change', function () {
       const method = this.value;
@@ -365,9 +379,10 @@
       const payload = {
         name: document.getElementById('name').value.trim(),
         mobile: document.getElementById('mobile').value.trim(),
-        spouse: spouseCb.checked,
+        spouse: spouseYes.checked,
         children: childrenInput.value,
-        driver: driverCb.checked,
+        driver: driverYes.checked,
+        transport: document.querySelector('input[name="transport"]:checked').value,
         busStoppage: document.getElementById('busStoppage').value,
         paymentMethod: paymentSelect.value,
         paymentDetails: paymentDetails
