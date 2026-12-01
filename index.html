@@ -24,22 +24,26 @@
       color: #1a1a1a;
       line-height: 1.5;
       padding: 16px 12px;
+      min-width: 0;
     }
     .container {
+      width: 100%;
       max-width: 640px;
       margin: 0 auto;
       background: #fff;
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 24px 20px;
+      min-width: 0;
     }
     h1 {
       font-family: 'IBM Plex Mono', monospace;
-      font-size: 26px;
+      font-size: clamp(20px, 5vw, 26px);
       font-weight: 700;
       text-align: center;
       margin-bottom: 6px;
       color: var(--primary);
+      overflow-wrap: anywhere;
     }
     .subtitle {
       font-family: 'IBM Plex Mono', monospace;
@@ -75,6 +79,7 @@
     input:focus, select:focus {
       outline: none;
       border-color: var(--secondary);
+      box-shadow: 0 0 0 3px rgb(0 103 85 / 15%);
     }
     .checkbox-group {
       display: flex;
@@ -153,9 +158,31 @@
       text-align: center;
       margin-top: 20px;
     }
+    img { max-width: 100%; height: auto; }
+    button, input, select { font: inherit; }
+    input[type="text"], input[type="tel"], input[type="number"], select {
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: 16px; /* Prevents iOS Safari from zooming when a field is focused. */
+    }
     @media (max-width: 480px) {
-      .container { padding: 16px 12px; }
-      h1 { font-size: 22px; }
+      body { padding: 8px; }
+      .container { padding: 18px 14px; border-radius: 6px; }
+      .subtitle { margin-bottom: 22px; }
+      .form-group { margin-bottom: 16px; }
+      input[type="text"], input[type="tel"], input[type="number"], select {
+        height: 48px;
+      }
+      .checkbox-group { min-height: 44px; }
+      input[type="checkbox"] { width: 22px; height: 22px; flex: 0 0 22px; }
+      .total-box { padding: 14px 10px; }
+      .total-box .amount { font-size: clamp(26px, 8vw, 32px); }
+      .btn-submit { min-height: 48px; height: auto; padding: 12px; }
+    }
+    @media (max-width: 360px) {
+      body { padding: 4px; }
+      .container { padding: 16px 10px; }
+      label { font-size: 13px; }
+      .breakdown { font-size: 12px; }
     }
   </style>
 </head>
