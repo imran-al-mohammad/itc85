@@ -227,14 +227,6 @@
         </div>
       </div>
 
-      <div class="form-group">
-        <label>Bus Ride or Personal Car <span class="required">*</span></label>
-        <div class="radio-group">
-          <span class="radio-option"><input type="radio" id="transportBus" name="transport" value="Bus Ride" required><label for="transportBus">Bus Ride</label></span>
-          <span class="radio-option"><input type="radio" id="transportCar" name="transport" value="Personal Car"><label for="transportCar">Personal Car</label></span>
-        </div>
-      </div>
-
       <div class="total-box">
         <div class="label">TOTAL AMOUNT</div>
         <div class="amount" id="totalAmount">৳2,000</div>
@@ -258,7 +250,7 @@
 
       <div class="form-group payment-details" id="paymentDetailsGroup">
         <div id="bkashSection" style="display:none;">
-          <label for="bkashNumber">Send Money to <span class="required">*</span></label>
+          <label for="bkashNumber">Money sent to <span class="required">*</span></label>
           <select id="bkashNumber">
             <option value="">Choose number</option>
             <option value="Brigadier Kamal - 01763857499">Brigadier Kamal - 01763857499</option>
@@ -382,7 +374,6 @@
         spouse: spouseYes.checked,
         children: childrenInput.value,
         driver: driverYes.checked,
-        transport: document.querySelector('input[name="transport"]:checked').value,
         busStoppage: document.getElementById('busStoppage').value,
         paymentMethod: paymentSelect.value,
         paymentDetails: paymentDetails
